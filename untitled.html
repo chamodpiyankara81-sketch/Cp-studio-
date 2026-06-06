@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 15px; padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Contact Us</h2>
+    <form>
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your email">
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Your message"></textarea>
+        <button type="submit">Send</button>
+    </form>
+</body>
+</html>
+.btn{
+    display:block;
+    margin-top:10px;
+    padding:12px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{opacity:0.8;}
+
+.call{background:#000;}
+.whatsapp{background:#25D366;}
+
+/* FORM */
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#000;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{background:#333;}
+
+/* FLOAT CHAT BUTTON */
+.float-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:60px;
+    height:60px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+/* POPUP CHAT */
+.chat-box{
+    position:fixed;
+    bottom:90px;
+    right:20px;
+    width:280px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    display:none;
+    overflow:hidden;
+}
+
+.chat-header{
+    background:#25D366;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+}
+
+.chat-body{
+    padding:10px;
+    font-size:14px;
+}
+
+.chat-box textarea{
+    width:90%;
+}
+
+.small{
+    font-size:12px;
+    color:#444;
+    margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+    <div class="circle">CP</div>
+
+    <h1>CP Design Hub</h1>
+    <p>Creative Logo & Branding Studio</p>
+
+    <!-- CALL -->
+    <a href="tel:0757997040" class="btn call">📞 Personal Contact</a>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/94757997040" target="_blank" class="btn whatsapp">💬 WhatsApp Chat</a>
+
+    <hr style="margin:15px 0;">
+
+    <!-- FORM -->
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <textarea id="message" placeholder="Type message" required></textarea>
+        <button type="submit">Send to WhatsApp</button>
+    </form>
+
+    <p class="small">Designed by Chamod Piyankara</p>
+
+</div>
+
+<!-- FLOAT BUTTON -->
+<div class="float-btn" onclick="toggleChat()">💬</div>
+
+<!-- CHAT BOX -->
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">Chat Support</div>
+
+    <div class="chat-body">
+        Hello 👋 Send your message below
+    </div>
+
+    <form id="chatForm">
+        <textarea id="chatMsg" placeholder="Type message..."></textarea>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script>
+
+// FORM → WHATSAPP
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let message = document.getElementById("message").value;
+
+    let text = `👤 Name: ${name}
+📞 Phone: ${phone}
+💬 Message: ${message}`;
+
+    let url = "https://wa.me/94757997040?text=" + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+});
+
+// FLOAT CHAT TOGGLE
+function toggleChat(){
+    let box = document.getElementById("chatBox");
+    box.style.display = (box.style.display === "block") ? "none" : "block";
+}
+
+// CHAT FORM → WHATSAPP
+document.getElementById("chatForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let msg = document.getElementById("chatMsg").value;
+
+    let url = "https://wa.me/94757997040?text=" + encodeURIComponent("💬 " + msg);
+
+    window.open(url, "_blank");
+});
+
+</script>
+
+</body>
+</html>
